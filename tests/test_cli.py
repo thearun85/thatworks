@@ -18,3 +18,9 @@ def test_no_args_shows_help() -> None:
     # no_args_is_help=True makes Typer exit with code 2 and print help
     assert result.exit_code == 2
     assert "Declarative backend platform" in result.stdout
+
+
+def test_whoami_when_logged_out_exits_with_error() -> None:
+    result = runner.invoke(app, ["whoami"])
+    assert result.exit_code == 1
+    assert "Not logged in" in result.stderr

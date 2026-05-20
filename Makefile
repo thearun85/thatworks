@@ -1,4 +1,4 @@
-.PHONY: help install sync lint format typecheck test check clean build run
+make .PHONY: help install sync lint format typecheck test check clean build run
 
 # Default target - runs when you type just `make`
 help:
